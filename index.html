@@ -18,8 +18,8 @@ button,input{font:inherit;color:inherit}
 .wm{font:700 24px/1 Oswald,sans-serif;letter-spacing:.05em;background:#fff;color:#111;padding:10px 14px 11px}
 .top h1{margin:0;font:600 26px/1.15 Oswald,sans-serif}
 .top p{margin:2px 0 0;color:var(--mute);font-size:14px}
-.cta{margin-left:auto;background:#fff;color:#111;text-decoration:none;font-weight:800;font-size:14px;padding:12px 18px;border-radius:6px}
-.cta:hover{background:#ddd}
+.ctas{margin-left:auto;display:flex;gap:8px}.cta{background:#fff;color:#111;text-decoration:none;font-weight:800;font-size:14px;padding:12px 18px;border-radius:6px}
+.cta:hover{background:#ddd}.cta.alt{background:var(--panel2);color:#fff;box-shadow:inset 0 0 0 1px #555}.cta.alt:hover{background:#2e2e2e}
 .work{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:16px;align-items:start}
 .frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#1d4d33 50% 100%/122% auto no-repeat}
 .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;pointer-events:none}
@@ -60,7 +60,7 @@ td{padding:12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 td:last-child{text-align:right;font:600 22px/1.2 Oswald,sans-serif;white-space:nowrap}
 td small{display:block;color:var(--mute);font-size:13px;font-family:Montserrat,sans-serif;font-weight:500}
 @media(max-width:1080px){.work{grid-template-columns:1fr}.more{grid-template-columns:1fr;gap:28px}}
-@media(max-width:700px){main{padding:12px 12px 32px}.groups{grid-template-columns:1fr}.cta{margin-left:0;width:100%;text-align:center}.top h1{font-size:21px}.status{flex-direction:column;align-items:stretch}}
+@media(max-width:700px){main{padding:12px 12px 32px}.groups{grid-template-columns:1fr}.ctas{margin-left:0;width:100%}.cta{flex:1;text-align:center;padding:12px 8px}.top h1{font-size:21px}.status{flex-direction:column;align-items:stretch}}
 </style>
 </head>
 <body>
@@ -68,7 +68,7 @@ td small{display:block;color:var(--mute);font-size:13px;font-family:Montserrat,s
   <header class="top">
     <span class="wm">GOLCORE</span>
     <div><h1 id="saludo">Así se vería tu transmisión</h1><p>Demo con las gráficas reales de GolCore. Equipos, jugadores y resultados son ficticios.</p></div>
-    <a class="cta" id="cta" href="#">Coordinar una demostración</a>
+    <div class="ctas"><a class="cta" id="wa" href="https://wa.me/56946960501" target="_blank" rel="noopener">Conversar por WhatsApp</a><a class="cta alt" id="cta" href="#">Escribir un correo</a></div>
   </header>
   <div class="work">
     <div>
@@ -146,6 +146,7 @@ function pushBrand() { const w = ov.contentWindow; if (w && w.__marca) w.__marca
 function paintCta() {
   const custom = M.canal.trim() && M.canal !== 'Tu Canal';
   $('saludo').textContent = custom ? 'Así se vería la transmisión de ' + M.canal.trim() : 'Así se vería tu transmisión';
+  $('wa').href = 'https://wa.me/56946960501?text=' + encodeURIComponent('Hola, Jorge. Vi la demo de GolCore' + (custom ? ' para ' + M.canal.trim() : '') + ' y quiero coordinar una demostración.');
   $('cta').href = 'mailto:' + D.mail + '?subject=' + encodeURIComponent('Demostración de GolCore' + (custom ? ' · ' + M.canal.trim() : ''));
 }
 function pushAll() { pushBrand(); pushScore(); pushClock(); pushInfo(false); }
